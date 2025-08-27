@@ -1,0 +1,60 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+<!--
+    <record model="ir.ui.view" id="cutopt.list">
+      <field name="name">cutopt list</field>
+      <field name="model">cutopt.cutopt</field>
+      <field name="arch" type="xml">
+        <tree>
+          <field name="name"/>
+          <field name="value"/>
+          <field name="value2"/>
+        </tree>
+      </field>
+    </record>
+-->
+
+    <!-- actions opening views on models -->
+<!--
+    <record model="ir.actions.act_window" id="cutopt.action_window">
+      <field name="name">cutopt window</field>
+      <field name="res_model">cutopt.cutopt</field>
+      <field name="view_mode">tree,form</field>
+    </record>
+-->
+
+    <!-- server action to the one above -->
+<!--
+    <record model="ir.actions.server" id="cutopt.action_server">
+      <field name="name">cutopt server</field>
+      <field name="model_id" ref="model_cutopt_cutopt"/>
+      <field name="state">code</field>
+      <field name="code">
+        action = {
+          "type": "ir.actions.act_window",
+          "view_mode": "tree,form",
+          "res_model": model._name,
+        }
+      </field>
+    </record>
+-->
+
+    <!-- Top menu item -->
+<!--
+    <menuitem name="cutopt" id="cutopt.menu_root"/>
+-->
+    <!-- menu categories -->
+<!--
+    <menuitem name="Menu 1" id="cutopt.menu_1" parent="cutopt.menu_root"/>
+    <menuitem name="Menu 2" id="cutopt.menu_2" parent="cutopt.menu_root"/>
+-->
+    <!-- actions -->
+<!--
+    <menuitem name="List" id="cutopt.menu_1_list" parent="cutopt.menu_1"
+              action="cutopt.action_window"/>
+    <menuitem name="Server to list" id="cutopt" parent="cutopt.menu_2"
+              action="cutopt.action_server"/>
+-->
+  </data>
+</odoo>

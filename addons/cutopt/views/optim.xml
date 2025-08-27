@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <!-- Form View for Material Cutting -->
+  <record id="view_decoupe_matiere_form" model="ir.ui.view">
+    <field name="name">decoupe.matiere.form</field>
+    <field name="model">cutopt.optim</field>
+    <field name="arch" type="xml">
+      <form string="Découpe de matière">
+        <sheet>
+
+          <!-- Caractéristiques générales : deux colonnes -->
+          <group string="Dimensions des pièces à découper et caractéristiques de la matière première">
+            <group>
+              <field name="name"/>
+              <field name="material"/>
+            </group>
+            <group>
+              <field name="largeur_plaque"/>
+              <field name="hauteur_plaque"/>
+            </group>
+          </group>
+
+          <!-- Pièces à découper -->
+          <group string="Pièces à découper">
+            <field name="piece_ids" widget="one2many_list">
+              <tree editable="bottom">
+                <field name="largeur"/>
+                <field name="hauteur"/>
+                <field name="quantite"/>
+              </tree>
+            </field>
+          </group>
+
+          <!-- Résultat -->
+          <group string="Résultat de la découpe">
+            <button name="lancer_decoupe"
+                    string="Lancer la découpe"
+                    type="object"
+                    class="btn-primary"/>
+            <field name="resultat" nolabel="1" widget="text"/>
+          </group>
+
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- Tree View for Material Cutting -->
+  <record id="view_decoupe_matiere_tree" model="ir.ui.view">
+    <field name="name">decoupe.matiere.tree</field>
+    <field name="model">cutopt.optim</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="name"/>
+        <field name="material"/>
+        <field name="largeur_plaque"/>
+        <field name="hauteur_plaque"/>
+        <field name="resultat"/>
+      </tree>
+    </field>
+  </record>
+
+  <!-- Action for Material Cutting -->
+  <record id="action_decoupe_matiere" model="ir.actions.act_window">
+    <field name="name">Découpe</field>
+    <field name="res_model">cutopt.optim</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+
+  <!-- Menu Items -->
+  <menuitem id="menu_decoupe_root"
+            name="Découpe"
+            sequence="10"/>
+  <menuitem id="menu_decoupe_matiere"
+            name="Découpe de Matière"
+            parent="menu_decoupe_root"
+            action="action_decoupe_matiere"
+            sequence="20"/>
+</odoo>
+
